@@ -26,7 +26,7 @@ VARIANT_NAME=user
 BUILD_TYPE=vanilla
 DEVICE_BRANCH=lineage-24.0
 VENDOR_BRANCH=lineage-24.0
-XIAOMI_BRANCH=lineage-24.0
+XIAOMI_BRANCH=seventeen
 GENOTA_ARGS="pixelos 17"
 REPO_PARAMS=" --git-lfs --depth=1 --no-tags --no-clone-bundle"
 REPO_URL="-u https://github.com/PixelOS-AOSP/android_manifest -b seventeen $REPO_PARAMS"
@@ -104,7 +104,7 @@ tar xf lineage-22.1.tar.xz ; check_fail
 rm -f lineage-22.1.tar.xz
 git clone https://github.com/snuffles198/device_tree --depth=1 -b $DEVICE_BRANCH device/xiaomi/chime ; check_fail
 git clone https://github.com/snuffles198/vendor_tree --depth=1 -b $VENDOR_BRANCH vendor/xiaomi/chime ; check_fail
-git clone https://github.com/LineageOS/android_hardware_xiaomi --depth=1 -b $XIAOMI_BRANCH hardware/xiaomi ; check_fail
+git clone https://github.com/PixelOS-AOSP/android_hardware_xiaomi --depth=1 -b $XIAOMI_BRANCH hardware/xiaomi ; check_fail
 
 # Setup AOSP source 
 patch -f -p 1 < InterfaceController.java.patch ; check_fail
