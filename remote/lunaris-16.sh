@@ -203,7 +203,7 @@ else
   echo 'WITH_GMS_COMMS_SUITE := false' >> lineage_chime.mk
   echo 'USE_REALITY_ENGINE := true' >> lineage_chime.mk
   echo 'SURFACE_FLINGER_BOOST := true' >> lineage_chime.mk
-  sed -i 's/^.*"RESERVE_SPACE_FOR_GAPPS.*$//g' lineage_chime.mk
+  sed -i 's/^.*RESERVE_SPACE_FOR_GAPPS.*$//g' lineage_chime.mk
   echo "RESERVE_SPACE_FOR_GAPPS := true" >> lineage_chime.mk
 fi
 
