@@ -194,6 +194,8 @@ if echo $@ | grep GAPPS ; then
   echo 'WITH_GMS_COMMS_SUITE := true' >> lineage_chime.mk
   echo 'USE_REALITY_ENGINE := true' >> lineage_chime.mk
   echo 'SURFACE_FLINGER_BOOST := true' >> lineage_chime.mk
+  sed -i 's/^.*"RESERVE_SPACE_FOR_GAPPS.*$//g' lineage_chime.mk
+  echo "RESERVE_SPACE_FOR_GAPPS := false" >> lineage_chime.mk
 else
   echo 'WITH_GMS := false' >> lineage_chime.mk
   echo 'WITH_PIXEL_LAUNCHER := false' >> lineage_chime.mk
@@ -201,6 +203,8 @@ else
   echo 'WITH_GMS_COMMS_SUITE := false' >> lineage_chime.mk
   echo 'USE_REALITY_ENGINE := true' >> lineage_chime.mk
   echo 'SURFACE_FLINGER_BOOST := true' >> lineage_chime.mk
+  sed -i 's/^.*"RESERVE_SPACE_FOR_GAPPS.*$//g' lineage_chime.mk
+  echo "RESERVE_SPACE_FOR_GAPPS := true" >> lineage_chime.mk
 fi
 
 echo 'ro.lunaris.maintainer=ジョ' >> configs/props/system.prop
