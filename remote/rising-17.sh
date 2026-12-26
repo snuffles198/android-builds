@@ -29,7 +29,7 @@ VENDOR_BRANCH=lineage-24.0
 XIAOMI_BRANCH=lineage-24.0
 GENOTA_ARGS="rising 9"
 REPO_PARAMS=" --git-lfs --depth=1 --no-tags --no-clone-bundle"
-REPO_URL=" -u https://github.com/RisingOS-Revived/android -b seventeen $REPO_PARAMS"
+REPO_URL=" -u https://github.com/RisingOS-Revived/android -b seventeen-qpr2 $REPO_PARAMS"
 SECONDS=0
 export TG_URL="https://api.telegram.org/bot$TG_TOKEN/sendMessage"
 if echo $@ | grep "JJ_SPEC:" ; then export JJ_SPEC=$(echo $@ | cut -d ":" -f 2) ; fi
