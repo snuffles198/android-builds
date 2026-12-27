@@ -192,6 +192,7 @@ echo 'RISING_MAINTAINER := Joe'  >> lineage_chime.mk
 echo 'PRODUCT_BUILD_PROP_OVERRIDES += \
     RisingChipset="Chime" \
     RisingMaintainer="Joe"' >> lineage_chime.mk
+echo 'RISING_BATTERY_CAPACITY := 6000' >> lineage_chime.mk
 echo 'ro.build.product=chime' >> configs/props/system.prop
 
 sed -i 's/^.*RESERVE_SPACE_FOR_GAPPS.*$//g' lineage_chime.mk
