@@ -236,11 +236,10 @@ rm -fv out/*log*
 rm -fv out/*trace*
 
 #oom soong
-#if ! grep SetMemoryLimit build/soong/cmd/soong_build/main.go; then
-#  sed -i $'/"runtime"/a\\\t"runtime/debug"' build/soong/cmd/soong_build/main.go
-#  sed -i $'/^func main() {/a\\\tdebug.SetMemoryLimit(40 * 1024 * 1024 * 1024)\\n\\tdebug.SetGCPercent(25)\\n' build/soong/cmd/soong_build/main.go
-#fi
-if ! grep 'debug.SetGCPercent(25)' build/soong/cmd/soong_build/main.go; then
+if ! grep SetMemoryLimit build/soong/cmd/soong_build/main.go; then
+  sed -i $'/"runtime"/a\\\t"runtime/debug"' build/soong/cmd/soong_build/main.go
+  sed -i $'/^func main() {/a\\\tdebug.SetMemoryLimit(40 * 1024 * 1024 * 1024)\\n\\tdebug.SetGCPercent(25)\\n' build/soong/cmd/soong_build/main.go
+elif ! grep 'debug.SetGCPercent(25)' build/soong/cmd/soong_build/main.go; then
   sed -i $'/^func main() {/a\\\tdebug.SetMemoryLimit(40 * 1024 * 1024 * 1024)\\n\\tdebug.SetGCPercent(25)\\n' build/soong/cmd/soong_build/main.go
   sed -i 's/^.*configureSoongGC(availableEnv.Entries).*$//g' build/soong/cmd/soong_build/main.go
 fi
